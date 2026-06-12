@@ -1,0 +1,65 @@
+/* ------------------------- */
+/* LIGHT THEME (Default)     */
+/* ------------------------- */
+:root {
+  /* A subtle, decent gradient for the main background */
+  --page-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  
+  /* Apple Liquid Glass Variables */
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  
+  --text-h: #111827;
+  --accent: #007bff;
+  --accent-bg: #eff6ff;
+  --accent-border: #93c5fd;
+  --border: rgba(229, 231, 235, 0.5); /* Made slightly transparent */
+  --social-bg: rgba(243, 244, 246, 0.5);
+}
+
+/* ------------------------- */
+/* DARK THEME                */
+/* ------------------------- */
+[data-theme='dark'] {
+  /* A dark gradient */
+  --page-bg: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  
+  /* Apple Liquid Glass Variables */
+  --glass-bg: rgba(16, 18, 27, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  
+  --text-h: #f9fafb;
+  --accent: #bb86fc;
+  --accent-bg: rgba(187, 134, 252, 0.15);
+  --accent-border: rgba(187, 134, 252, 0.4);
+  --border: rgba(55, 65, 81, 0.5);
+  --social-bg: rgba(31, 41, 55, 0.5);
+}
+
+/* Apply background to the whole page */
+body {
+  background: var(--page-bg);
+  background-attachment: fixed; /* Keeps gradient steady while scrolling */
+  color: var(--text-h);
+  transition: background 0.5s ease, color 0.5s ease;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* ------------------------- */
+/* THE APPLE LIQUID GLASS    */
+/* ------------------------- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px); /* For Safari support */
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: background 0.5s ease, border 0.5s ease;
+}
+
+/* The rest of your existing CSS (.counter, .hero, #center, etc.) goes below here untouched */

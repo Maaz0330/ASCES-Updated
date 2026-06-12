@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  
+  --color-background: var(--page-bg);
+  --color-surface: var(--glass-bg);
+  --color-text-primary: var(--text-h);
+  --color-text-secondary: #64748b;
+  
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Liquid Glass CSS Variables with Google Gemini Accent Branding */
+:root {
+  --page-bg: #f3f4f6;
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+  --text-h: #0f172a;
+  
+  /* Gemini Light Theme Accents */
+  --blob-color-1: rgba(66, 133, 244, 0.35);    /* Royal Blue */
+  --blob-color-2: rgba(161, 66, 244, 0.25);   /* Soft Purple */
+  --blob-color-3: rgba(0, 229, 255, 0.25);    /* Subtle Cyan */
+  --blob-color-4: rgba(253, 186, 116, 0.2);   /* Soft Amber */
+  
+  --gemini-shimmer: linear-gradient(135deg, #4285f4, #9b72cb, #d96570, #4285f4);
+}
+
+.dark {
+  --page-bg: #070b15; /* Midnight framework */
+  --glass-bg: rgba(11, 15, 26, 0.48);
+  --glass-border: rgba(255, 255, 255, 0.04);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  --text-h: #f9fafb;
+  
+  /* Gemini Dark Theme Accents */
+  --blob-color-1: rgba(26, 115, 232, 0.25);    /* Cyber Blue */
+  --blob-color-2: rgba(124, 58, 237, 0.25);    /* Deep Violet */
+  --blob-color-3: rgba(6, 182, 212, 0.2);      /* Soft Cyan */
+  --blob-color-4: rgba(236, 72, 153, 0.2);     /* Soft Pink Shimmer */
+  
+  --gemini-shimmer: linear-gradient(135deg, #1a73e8, #7c3aed, #06b6d4, #1a73e8);
+}
+
+/* Base styles for premium SaaS look */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--page-bg);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.7s ease, color 0.7s ease;
+  min-height: 100vh;
+}
+
+/* Glassmorphism utilities */
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background-color 0.7s ease, border-color 0.7s ease;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+@utility glass-dark {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+  transition: background-color 0.7s ease, border-color 0.7s ease;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+@utility glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 20px;
+  transition: background-color 0.7s ease, border-color 0.7s ease;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Liquid Blob animations optimized for GPU composition */
+@keyframes liquid-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(8vw, 6vh, 0) scale(1.1); }
+  66% { transform: translate3d(-6vw, -8vh, 0) scale(0.9); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes liquid-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-8vw, -10vh, 0) scale(1.15); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes liquid-3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(-8vw, 8vh, 0) scale(0.95); }
+  66% { transform: translate3d(6vw, -6vh, 0) scale(1.05); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes liquid-4 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, -8vh, 0) scale(0.95); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.animate-liquid-1 { animation: liquid-1 35s infinite ease-in-out; will-change: transform; }
+.animate-liquid-2 { animation: liquid-2 40s infinite ease-in-out; will-change: transform; }
+.animate-liquid-3 { animation: liquid-3 38s infinite ease-in-out; will-change: transform; }
+.animate-liquid-4 { animation: liquid-4 32s infinite ease-in-out; will-change: transform; }
+
+.bg-blob-1 { background-color: var(--blob-color-1); transition: background-color 0.7s ease; }
+.bg-blob-2 { background-color: var(--blob-color-2); transition: background-color 0.7s ease; }
+.bg-blob-3 { background-color: var(--blob-color-3); transition: background-color 0.7s ease; }
+.bg-blob-4 { background-color: var(--blob-color-4); transition: background-color 0.7s ease; }
+
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+}
+.dark .bg-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px);
+}
+
+.bg-noise-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.015;
+}
+.dark .bg-noise-pattern {
+  opacity: 0.025;
+}
+
+.bg-gemini-shimmer {
+  background-image: var(--gemini-shimmer);
+}
+
+@keyframes shimmer-bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gemini-shimmer {
+  background-size: 200% 200%;
+  animation: shimmer-bg 6s ease infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
